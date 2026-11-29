@@ -44,7 +44,7 @@ fn dec_test_chunk(
   for _ in 12..<header_size {
     out.write_byte(b'\x5a')
   }
-  out.write_bytes(payload[:])
+  out.write_bytesview(payload[:])
   out.to_bytes()
 }
 
@@ -52,7 +52,7 @@ fn dec_test_chunk(
 fn dec_test_join(parts : Array[Bytes]) -> Bytes {
   let out = Buffer()
   for part in parts {
-    out.write_bytes(part[:])
+    out.write_bytesview(part[:])
   }
   out.to_bytes()
 }
@@ -135,7 +135,7 @@ test "decoder emits all chunk kinds under every-byte and irregular segmentation"
         match event {
           FileHeader(_) => header_count += 1
           ChunkHeader(chunk) => chunks.push(chunk)
-          RawData(raw) => out.write_bytes(raw)
+          RawData(raw) => out.write_bytesview(raw)
           FillData(pattern, length) => {
             let word = dec_test_word(pattern)
             for i in 0..<length.to_int() {
@@ -181,7 +181,7 @@ test "decoder skips extended file and chunk headers without buffering extensions
     let end = Int32::min(position + 73, data.length())
     parser.feed(data[position:end], event => {
       if event is RawData(bytes) {
-        raw.write_bytes(bytes)
+        raw.write_bytesview(bytes)
       }
     })
     assert_true(parser.buffered_bytes() <= 28)

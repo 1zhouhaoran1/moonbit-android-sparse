@@ -9,20 +9,20 @@
 ## 在 MoonBit 项目中安装
 
 ```sh
-moon add 1zhouhaoran1/android_sparse@0.1.0
+moon add 1zhouhaoran1/android_sparse@0.1.1
 ```
 
 将 `1zhouhaoran1/android_sparse` 加到使用它的 `moon.pkg` 导入列表。`Decoder` 接收分段输入并产生解析事件，`write_sparse` 和 `pack` 用于生成 sparse 镜像。命令行工具和浏览器检查器从 GitHub 仓库运行。
 
 ## 从一份镜像开始
 
-需要 Node.js 22+、pnpm 和 MoonBit。已记录的本地工具链为 moon `0.1.20261028`、moonc `v0.10.18+6c83a7f62`。
+从源码运行需要 Node.js 22+、pnpm 和 [MoonBit 1.0.0-rc1 工具链](https://www.moonbitlang.com/download/)。运行 `moon version --all` 确认 `moonc` 为 `1.0.0-rc1` 或更新版本。GitHub CI 固定使用 `v1.0.0-rc1+3c0520448`。
 
 ```sh
 pnpm install
 pnpm build:codec
 pnpm sample
-pnpm cli inspect output/synthetic.sparse.img --json
+pnpm cli inspect output/synthetic.sparse.img --json --crc
 ```
 
 合成示例以 4,196 个存储字节，通过 RAW、FILL、DONT_CARE、CRC32 chunk 描述 32,768 个逻辑字节。替换路径即可检查自己的镜像头、chunk 偏移和逻辑范围。不带 `--crc` 的检查只读取存储表示，不对展开后的空洞计算校验和。

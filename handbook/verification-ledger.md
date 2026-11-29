@@ -15,6 +15,8 @@
 | 浏览器审阅 | 合成检查、CRC、筛选/分配图、JSON 导出、坏输入/CRC 错误、取消后恢复；桌面/手机审阅，手机无横向溢出、console error 为零 |
 | 参考准备 | 真实 MoonBit 桥生成合成语料/哈希记录，标记 `aospExecuted: false` |
 
+2026-11-29 在 Windows 使用 `moonc v1.0.0-rc1+3c0520448` 验证。JavaScript、wasm-gc 和 native 各通过 32 项，主机集成测试和浏览器生产构建通过。README 中的合成镜像示例读取 5 个 chunk，展开长度为 32,768 字节，CRC 校验通过。
+
 2026-11-02 已运行并通过 `pnpm test`、`pnpm build`、`pnpm test:host`、合成示例 CRC 检查和 `reference/aosp/compare.mjs --prepare`。AOSP 链接 harness 尚未执行，其独立构建需要 g++/android-base 开发依赖；prepare 不等于独立差分验证。
 
 ## 表示与数据含义

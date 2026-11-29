@@ -236,7 +236,7 @@ fn writer_collect(
   }
   let out = @buffer.Buffer()
   writer_emit(pieces, plan, block_size, checksum, fn(bytes) {
-    out.write_bytes(bytes)
+    out.write_bytesview(bytes)
   })
   out.to_bytes()
 }

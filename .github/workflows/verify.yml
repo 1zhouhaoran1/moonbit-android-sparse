@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  MOONBIT_RELEASE: '1.0.0-rc1+3c0520448'
+
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -27,12 +30,21 @@ jobs:
           export MOON_HOME="$RUNNER_TEMP/moonbit"
           installer="$RUNNER_TEMP/install-moonbit.sh"
           curl --fail --silent --show-error --location --retry 3 https://cli.moonbitlang.com/install/unix.sh --output "$installer"
-          bash "$installer"
+          bash "$installer" "$MOONBIT_RELEASE"
           echo "$MOON_HOME/bin" >> "$GITHUB_PATH"
           echo "MOON_HOME=$MOON_HOME" >> "$GITHUB_ENV"
-      - run: moon version --all
+      - name: Verify compiler version
+        run: |
+          set -euo pipefail
+          version_report=$(moon version --all 2>&1)
+          printf '%s\n' "$version_report"
+          grep -Fq -- "moonc v$MOONBIT_RELEASE " <<< "$version_report"
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
       - run: pnpm test:native
       - run: pnpm test:host
       - run: pnpm build
+      - name: Run the README example
+        run: |
+          pnpm sample
+          pnpm cli inspect output/synthetic.sparse.img --json --crc
